@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borracharia Rota Certa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f1;
+    --ink:#1c1b1a;
+    --red:#d6291e;
+    --red-dark:#a31f17;
+    --gray:#6f6b67;
+    --line:#e3dfd9;
+    --paper:#ffffff;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    line-height:1.1;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+  .container{
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,241,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+    max-width:1140px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo svg{width:40px;height:40px;flex-shrink:0;}
+  .logo-text{
+    font-family:'Oswald',sans-serif;
+    font-size:1.15rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.04em;
+  }
+  .logo-text span{color:var(--red);}
+  .nav-links{
+    display:flex;gap:32px;
+    font-weight:500;font-size:0.95rem;
+  }
+  .nav-links a{
+    position:relative;padding:4px 0;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--red);}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-2px;
+    width:0;height:2px;background:var(--red);
+    transition:width 0.25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--red);color:#fff;
+    font-weight:600;font-size:0.92rem;
+    padding:12px 22px;border-radius:4px;
+    border:none;cursor:pointer;
+    transition:background 0.2s,transform 0.2s;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{background:var(--red-dark);transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--ink);
+  }
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;}
+  .menu-toggle svg{width:28px;height:28px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:72px 0 56px;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;
+    gap:48px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.8rem;font-weight:600;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--red);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';width:24px;height:2px;background:var(--red);
+  }
+  .hero h1{
+    font-size:3.2rem;font-weight:700;margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal;color:var(--red);}
+  .hero p.lead{
+    font-size:1.05rem;color:var(--gray);max-width:460px;margin-bottom:28px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-art{position:relative;}
+  .hero-art svg{width:100%;height:auto;}
+
+  /* ===== TREAD DIVIDER ===== */
+  .tread{
+    background:var(--ink);
+    padding:18px 0;
+    overflow:hidden;
+  }
+  .tread-row{
+    display:flex;align-items:center;gap:36px;
+    animation:scrollTread 28s linear infinite;
+    white-space:nowrap;
+    width:max-content;
+  }
+  .tread-row span{
+    font-family:'Oswald',sans-serif;
+    font-size:0.85rem;font-weight:600;
+    letter-spacing:0.18em;text-transform:uppercase;
+    color:#fff;opacity:0.85;
+    display:flex;align-items:center;gap:36px;
+  }
+  .tread-row span::after{
+    content:'';width:8px;height:8px;border-radius:50%;
+    background:var(--red);display:inline-block;
+  }
+  @keyframes scrollTread{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tread-row{animation:none;}
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:80px 0;}
+  .section-head{
+    max-width:560px;margin-bottom:48px;
+  }
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:2.1rem;font-weight:700;margin-bottom:12px;}
+  .section-head p{color:var(--gray);}
+  .section-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* ===== SERVICES ===== */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--paper);
+    padding:32px 24px;
+    transition:background 0.2s;
+  }
+  .service-card:hover{background:var(--bg);}
+  .service-card .icon{
+    width:44px;height:44px;color:var(--red);margin-bottom:18px;
+  }
+  .service-card h3{
+    font-size:1rem;font-weight:600;margin-bottom:8px;
+    letter-spacing:0.03em;
+  }
+  .service-card p{font-size:0.9rem;color:var(--gray);}
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+  }
+  .about-art{
+    background:var(--ink);border-radius:6px;
+    padding:48px;display:flex;justify-content:center;align-items:center;
+    aspect-ratio:4/3;
+  }
+  .about-art svg{width:70%;height:auto;}
+  .about-text h2{font-size:2.1rem;font-weight:700;margin-bottom:18px;}
+  .about-text p{color:var(--gray);margin-bottom:16px;}
+  .pillars{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;
+  }
+  .pillar{border-left:3px solid var(--red);padding-left:14px;}
+  .pillar h4{font-size:0.95rem;font-weight:600;margin-bottom:4px;letter-spacing:0.03em;}
+  .pillar p{font-size:0.85rem;color:var(--gray);margin:0;}
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .gallery-item{
+    aspect-ratio:4/3;border-radius:6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;border:1.5px dashed var(--line);
+    background:var(--paper);color:var(--gray);
+    padding:20px;text-align:center;
+  }
+  .gallery-item svg{width:48px;height:48px;color:var(--red);opacity:0.6;}
+  .gallery-item span{font-size:0.85rem;font-weight:500;}
+  .gallery-note{
+    font-size:0.85rem;color:var(--gray);margin-top:20px;text-align:center;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:48px;
+  }
+  .contact-list{display:flex;flex-direction:column;gap:22px;}
+  .contact-item{display:flex;gap:14px;align-items:flex-start;}
+  .contact-item .icon{
+    width:22px;height:22px;color:var(--red);flex-shrink:0;margin-top:2px;
+  }
+  .contact-item h4{font-size:0.95rem;font-weight:600;margin-bottom:2px;letter-spacing:0.03em;}
+  .contact-item p,.contact-item a{font-size:0.92rem;color:var(--gray);}
+  .contact-item a:hover{color:var(--red);}
+  .map-frame{
+    border-radius:6px;overflow:hidden;border:1px solid var(--line);
+    min-height:320px;
+  }
+  .map-frame iframe{width:100%;height:100%;min-height:320px;border:0;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--ink);color:#fff;padding:48px 0 28px;
+  }
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:32px;margin-bottom:32px;
+  }
+  .footer-logo{display:flex;align-items:center;gap:10px;}
+  .footer-logo svg{width:36px;height:36px;}
+  .footer-logo .logo-text{color:#fff;}
+  .footer-cols{display:flex;gap:48px;flex-wrap:wrap;}
+  .footer-col h4{
+    font-size:0.8rem;font-weight:600;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--red);margin-bottom:12px;
+  }
+  .footer-col p,.footer-col a{
+    font-size:0.88rem;color:#cfcdca;display:block;margin-bottom:6px;
+  }
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+    font-size:0.8rem;color:#9a9793;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .whatsapp-float{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    transition:transform 0.2s,background 0.2s;
+  }
+  .whatsapp-float:hover{transform:scale(1.07);background:var(--red-dark);}
+  .whatsapp-float svg{width:28px;height:28px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:320px;margin:0 auto;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .about-art{order:-1;max-width:360px;margin:0 auto;width:100%;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      flex-direction:column;gap:0;padding:8px 24px 16px;
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:10px 0;border-bottom:1px solid var(--line);}
+    .nav-links a:last-child{border-bottom:none;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+    .hero h1{font-size:2.2rem;}
+    .services-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .section{padding:56px 0;}
+    .hero{padding:48px 0 40px;}
+    .footer-grid{flex-direction:column;}
+    .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav class="nav">
+    <a href="#inicio" class="logo">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="21" fill="#1c1b1a"/>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#d6291e" stroke-width="2"/>
+        <circle cx="24" cy="24" r="9" fill="#f7f5f1"/>
+        <circle cx="24" cy="24" r="3" fill="#1c1b1a"/>
+        <g stroke="#f7f5f1" stroke-width="3" stroke-linecap="round">
+          <line x1="24" y1="6" x2="24" y2="13"/>
+          <line x1="24" y1="35" x2="24" y2="42"/>
+          <line x1="6" y1="24" x2="13" y2="24"/>
+          <line x1="35" y1="24" x2="42" y2="24"/>
+          <line x1="10.7" y1="10.7" x2="15.6" y2="15.6"/>
+          <line x1="32.4" y1="32.4" x2="37.3" y2="37.3"/>
+          <line x1="10.7" y1="37.3" x2="15.6" y2="32.4"/>
+          <line x1="32.4" y1="15.6" x2="37.3" y2="10.7"/>
+        </g>
+      </svg>
+      <span class="logo-text">Rota <span>Certa</span></span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <a href="https://wa.me/5521000000000" target="_blank" class="btn nav-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.2-.6-2.4-1.5-3.4-2.7-.1-.2-.1-.4 0-.5.2-.3.5-.6.7-.9.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.1-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 2.9 4.7 4 .7.2 1.2.4 1.6.5.7.2 1.3.1 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3C3.9 14.7 3.5 13.4 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.1 12 20.1z"/></svg>
+      WhatsApp
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Borracharia em Santa Catarina</div>
+      <h1>Pneu furado não pode <em>esperar.</em></h1>
+      <p class="lead">
+        Atendimento rápido, honesto e sem complicação. Consertos, balanceamento, alinhamento
+        e tudo que seu pneu precisa para rodar com segurança.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5521000000000" target="_blank" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.2-.6-2.4-1.5-3.4-2.7-.1-.2-.1-.4 0-.5.2-.3.5-.6.7-.9.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.1-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 2.9 4.7 4 .7.2 1.2.4 1.6.5.7.2 1.3.1 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3C3.9 14.7 3.5 13.4 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.1 12 20.1z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="180" r="150" fill="none" stroke="#e3dfd9" stroke-width="2"/>
+        <circle cx="200" cy="180" r="120" fill="#1c1b1a"/>
+        <circle cx="200" cy="180" r="120" fill="none" stroke="#d6291e" stroke-width="5"/>
+        <circle cx="200" cy="180" r="56" fill="#f7f5f1"/>
+        <circle cx="200" cy="180" r="14" fill="#1c1b1a"/>
+        <g fill="#f7f5f1">
+          <circle cx="200" cy="138" r="6"/>
+          <circle cx="234" cy="160" r="6"/>
+          <circle cx="234" cy="200" r="6"/>
+          <circle cx="200" cy="222" r="6"/>
+          <circle cx="166" cy="200" r="6"/>
+          <circle cx="166" cy="160" r="6"/>
+        </g>
+        <g stroke="#f7f5f1" stroke-width="6" stroke-linecap="round">
+          <line x1="200" y1="60" x2="200" y2="90"/>
+          <line x1="200" y1="270" x2="200" y2="300"/>
+          <line x1="80" y1="180" x2="110" y2="180"/>
+          <line x1="290" y1="180" x2="320" y2="180"/>
+          <line x1="115" y1="95" x2="136" y2="116"/>
+          <line x1="264" y1="244" x2="285" y2="265"/>
+          <line x1="115" y1="265" x2="136" y2="244"/>
+          <line x1="264" y1="116" x2="285" y2="95"/>
+        </g>
+        <g stroke="#d6291e" stroke-width="6" stroke-linecap="round">
+          <line x1="200" y1="60" x2="200" y2="80"/>
+          <line x1="115" y1="95" x2="129" y2="109"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TREAD DIVIDER ===== -->
+<div class="tread">
+  <div class="tread-row">
+    <span>Conserto de pneus</span>
+    <span>Troca de pneus</span>
+    <span>Balanceamento</span>
+    <span>Alinhamento</span>
+    <span>Calibragem</span>
+    <span>Rodízio</span>
+    <span>Vulcanização</span>
+    <span>Conserto de pneus</span>
+    <span>Troca de pneus</span>
+    <span>Balanceamento</span>
+    <span>Alinhamento</span>
+    <span>Calibragem</span>
+    <span>Rodízio</span>
+    <span>Vulcanização</span>
+  </div>
+</div>
+
+<!-- ===== SERVIÇOS ===== -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Serviços</h2>
+      <p>Cuidamos do seu pneu do início ao fim — sem venda de pneus, só serviço de qualidade.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg>
+        <h3>Conserto de pneus</h3>
+        <p>Reparo de furos, cortes e remendos com segurança para você seguir viagem sem preocupação.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Troca de pneus</h3>
+        <p>Montagem e desmontagem rápida, com cuidado na hora de tirar e colocar o pneu na roda.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-2 6h6l-2-6M19 7l-2 6h6l-2-6"/></svg>
+        <h3>Balanceamento</h3>
+        <p>Equilíbrio das rodas para eliminar trepidação no volante e desgaste irregular do pneu.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 16 8-16M12 4v16"/></svg>
+        <h3>Alinhamento</h3>
+        <p>Ajuste da geometria da direção para o carro não puxar para os lados e o pneu durar mais.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 13l3-3M12 4V2M5 4l1.5 1.5M19 4l-1.5 1.5"/></svg>
+        <h3>Calibragem</h3>
+        <p>Pressão certa em todos os pneus, do jeito que o fabricante do seu carro recomenda.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7M16 3v4h-4M8 21v-4h4"/></svg>
+        <h3>Rodízio de pneus</h3>
+        <p>Troca de posição entre os pneus para um desgaste mais uniforme e maior vida útil.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.5 3-4 5-4 8a4 4 0 0 0 8 0c0-1.5-1-2.5-1-2.5s.5 2-1 3c0-1.5-1-2-1-3.5C13 5 12 2 12 2z"/><path d="M7 21h10"/></svg>
+        <h3>Vulcanização</h3>
+        <p>Recuperação de pneus danificados com técnica e equipamento adequado para durar.</p>
+      </div>
+      <div class="service-card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--ink);color:#fff;">
+        <p style="color:#cfcdca;font-size:0.92rem;margin-bottom:14px;">Não sabe qual serviço precisa? Manda uma mensagem que a gente te ajuda.</p>
+        <a href="https://wa.me/5521000000000" target="_blank" class="btn" style="padding:10px 18px;font-size:0.85rem;">Falar agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="section section-alt" id="sobre">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="eyebrow">Quem somos</div>
+      <h2>Confiança que roda redondo</h2>
+      <p>
+        A Rota Certa é uma borracharia de Santa Catarina que atende todo tipo de motorista —
+        do carro de passeio ao utilitário. Trabalhamos com transparência: você sabe o que está
+        sendo feito no seu pneu e por quê.
+      </p>
+      <p>
+        Nosso foco é resolver o problema na hora, com agilidade e sem enrolação, para você
+        voltar para a estrada com segurança.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <h4>Atendimento direto</h4>
+          <p>Fala com quem faz o serviço, sem intermediários.</p>
+        </div>
+        <div class="pillar">
+          <h4>Serviço no mesmo dia</h4>
+          <p>A maioria dos consertos é feita enquanto você espera.</p>
+        </div>
+        <div class="pillar">
+          <h4>Equipamento adequado</h4>
+          <p>Balanceadora, alinhamento e vulcanização no local.</p>
+        </div>
+        <div class="pillar">
+          <h4>Preço claro</h4>
+          <p>Você sabe o valor antes de autorizar o serviço.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-art">
+      <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="100" width="180" height="6" fill="#d6291e" opacity="0.3"/>
+        <circle cx="60" cy="85" r="38" fill="none" stroke="#f7f5f1" stroke-width="6"/>
+        <circle cx="60" cy="85" r="16" fill="none" stroke="#d6291e" stroke-width="6"/>
+        <circle cx="140" cy="85" r="38" fill="none" stroke="#f7f5f1" stroke-width="6"/>
+        <circle cx="140" cy="85" r="16" fill="none" stroke="#d6291e" stroke-width="6"/>
+        <path d="M98 85h4" stroke="#f7f5f1" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#f7f5f1" stroke-width="4" stroke-linecap="round">
+          <line x1="60" y1="40" x2="60" y2="50"/>
+          <line x1="60" y1="120" x2="60" y2="130"/>
+          <line x1="15" y1="85" x2="25" y2="85"/>
+          <line x1="95" y1="85" x2="105" y2="85"/>
+          <line x1="140" y1="40" x2="140" y2="50"/>
+          <line x1="140" y1="120" x2="140" y2="130"/>
+          <line x1="95" y1="85" x2="105" y2="85"/>
+          <line x1="175" y1="85" x2="185" y2="85"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section class="section" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Nosso espaço</div>
+      <h2>Galeria</h2>
+      <p>Em breve, fotos reais da nossa loja, equipe e equipamentos. Por enquanto, veja o que você vai encontrar por aqui.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
+        <span>Fachada da loja</span>
+      </div>
+      <div class="gallery-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M9 3l3 4 3-4"/></svg>
+        <span>Área de atendimento</span>
+      </div>
+      <div class="gallery-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="14" cy="14" r="6"/><circle cx="8" cy="8" r="2"/><circle cx="14" cy="14" r="2"/></svg>
+        <span>Pneus organizados</span>
+      </div>
+    </div>
+    <p class="gallery-note">As ilustrações acima são temporárias. Assim que tivermos fotos da loja, elas entram aqui.</p>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="section section-alt" id="contato">
+  <div class="container contact-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:32px;">
+        <div class="eyebrow">Fale com a gente</div>
+        <h2>Contato</h2>
+        <p>Chame no WhatsApp ou venha até a loja — estamos por aqui de segunda a sábado.</p>
+      </div>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.2-.6-2.4-1.5-3.4-2.7-.1-.2-.1-.4 0-.5.2-.3.5-.6.7-.9.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.1-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 2.9 4.7 4 .7.2 1.2.4 1.6.5.7.2 1.3.1 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3C3.9 14.7 3.5 13.4 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.1 12 20.1z"/></svg>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/5521000000000" target="_blank">Enviar mensagem</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <h4>Endereço</h4>
+            <p>Rua da Mata, 256 — Santa Catarina</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>
+            <h4>Horário de funcionamento</h4>
+            <p>Segunda a sábado, das 8h às 18h</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          <div>
+            <h4>Instagram</h4>
+            <p>@rotacerta.borracharia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=Rua+da+Mata,+256,+Santa+Catarina&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa da localização da borracharia">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="21" fill="#2a2826"/>
+          <circle cx="24" cy="24" r="21" fill="none" stroke="#d6291e" stroke-width="2"/>
+          <circle cx="24" cy="24" r="9" fill="#f7f5f1"/>
+          <circle cx="24" cy="24" r="3" fill="#1c1b1a"/>
+          <g stroke="#f7f5f1" stroke-width="3" stroke-linecap="round">
+            <line x1="24" y1="6" x2="24" y2="13"/>
+            <line x1="24" y1="35" x2="24" y2="42"/>
+            <line x1="6" y1="24" x2="13" y2="24"/>
+            <line x1="35" y1="24" x2="42" y2="24"/>
+            <line x1="10.7" y1="10.7" x2="15.6" y2="15.6"/>
+            <line x1="32.4" y1="32.4" x2="37.3" y2="37.3"/>
+            <line x1="10.7" y1="37.3" x2="15.6" y2="32.4"/>
+            <line x1="32.4" y1="15.6" x2="37.3" y2="10.7"/>
+          </g>
+        </svg>
+        <span class="logo-text">Rota <span>Certa</span></span>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <p>Rua da Mata, 256 — SC</p>
+          <p>Seg a sáb, 8h–18h</p>
+          <a href="https://wa.me/5521000000000" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Borracharia Rota Certa</span>
+      <span>Site feito para transmitir profissionalismo e confiança</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/5521000000000" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.2-.6-2.4-1.5-3.4-2.7-.1-.2-.1-.4 0-.5.2-.3.5-.6.7-.9.1-.2.1-.4 0-.6-.1-.2-.7-1.6-.9-2.1-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 2.9 4.7 4 .7.2 1.2.4 1.6.5.7.2 1.3.1 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3C3.9 14.7 3.5 13.4 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.1 12 20.1z"/></svg>
+</a>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
